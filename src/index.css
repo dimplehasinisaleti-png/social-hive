@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-ink-500;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply text-ink-900 dark:text-paper transition-colors duration-300;
+  }
+  ::selection {
+    @apply bg-signal-200 text-signal-900;
+  }
+
+  /* visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid #5B4CF5;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-ink-600/30 rounded-full;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* thread depth rail — the signature threading visual */
+.thread-rail {
+  position: relative;
+}
+.thread-rail::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(91,76,245,0.55), rgba(255,90,54,0.35));
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+.thread-rail:hover::before {
+  opacity: 1;
+}
